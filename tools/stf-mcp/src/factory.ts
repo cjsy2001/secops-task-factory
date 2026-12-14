@@ -1190,6 +1190,15 @@ export class Factory {
     if (st.openRuns.length) lines.push(`Open runs (close if stale): ${st.openRuns.join(", ")}`);
     const mems = this.memoryRetrieve({ limit: 8, mode: "headline" });
     if (mems.length) lines.push("Memories:", ...mems.map((m) => `- ${m.id} [${m.kind}] ${m.title} (${m.tags.join(",")})`));
+    // Decisions in force go last: they are the longest list, so the size cap trims them before anything above.
+    const decisions = this.store.read((db) => db.prepare("SELECT local_id, seq, title FROM decision WHERE status = 'accepted' ORDER BY local_id DESC").all() as Row[]);
+    if (decisions.length) {
+      lines.push(
+        `Decisions in force (${decisions.length}, newest first; full text via stf_list_knowledge {kind: "decision"}):`,
+        ...decisions.slice(0, 12).map((d) => `- ${d.local_id}${d.seq ? ` [${String(d.seq).padStart(3, "0")}]` : ""} ${d.title}`),
+      );
+      if (decisions.length > 12) lines.push(`- (+${decisions.length - 12} older)`);
+    }
     let out = lines.join("\n");
     if (out.length > maxChars) out = out.slice(0, maxChars - 20) + "\n…(truncated)";
     return out;

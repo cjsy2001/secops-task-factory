@@ -218,6 +218,19 @@ describe("persistence", () => {
     expect(text.length).toBeLessThanOrEqual(2000);
     expect(text).toContain("001 demo: phase=analyze (gated");
   });
+
+  it("recall lists the decisions in force, newest first, and leaves out a superseded one", () => {
+    const root = tempRepo();
+    const f = factory(root);
+    const first = f.captureDecision({ title: "Deploy to westus", statement: "Use westus", rationale: "closest" });
+    f.captureDecision({ title: "Deploy to eastus", statement: "Use eastus", rationale: "cheaper", supersedes: [first.local_id] });
+    f.captureDecision({ title: "Block on HIGH and CRITICAL", statement: "Gate on both", rationale: "typical" });
+    const text = f.recall();
+    expect(text).toContain("Decisions in force (2, newest first");
+    expect(text.indexOf("D-003 Block on HIGH and CRITICAL")).toBeLessThan(text.indexOf("D-002 Deploy to eastus"));
+    expect(text).not.toContain("Deploy to westus");
+    expect(factory(tempRepo()).recall()).not.toContain("Decisions in force");
+  });
 });
 
 describe("lifecycle drift", () => {

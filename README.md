@@ -42,7 +42,7 @@ _Live status: the [plane viewer](https://cjsy2001.github.io/secops-task-factory/
   - `/stf:decide`: decisions, alternatives, evidence;
   - `/stf:status`: where we are and what's next.
 - **Hooks:**
-  - SessionStart injects where the project left off: open questions, spec phases, pending handoff, memories.
+  - SessionStart injects where the project left off: open questions, spec phases, pending handoff, memories, decisions in force.
   - A PostToolUse hook keeps `tasks.md` and the plane in sync.
 
 ### What the server refuses (so the agent can't)
