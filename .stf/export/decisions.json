@@ -254,5 +254,22 @@
     ],
     "title": "One public repo per project; the factory repo is public too, as an installable plugin",
     "updated_at": "2026-10-27T22:22:04Z"
+  },
+  {
+    "consequences": "Read D-013's last two sentences as no longer true: the old PR refs are gone, and a8ece62 resolves nowhere. Pull request numbers restarted at 1 in the three recreated repos, so a 'Merge pull request #N' subject on main from before 2026-12-14 names a PR that no longer exists. New repos under the owner's personal directory take the personal email from a git includeIf rule.",
+    "corrects": [
+      "D-013"
+    ],
+    "created_at": "2026-12-14T22:14:13Z",
+    "local_id": "D-015",
+    "rationale": "Owner (2026-12-14): the pre-rewrite commits were still publicly reachable through the pull request refs, which D-013 had accepted. GitHub gives a repo owner no way to delete those refs, so recreating the repos was the direct way to remove them. Plane records are append-only, so D-013 is corrected here and keeps its status.",
+    "rejects": [],
+    "resolves": [],
+    "seq": null,
+    "statement": "On 2026-12-14 secops-task-factory, devsecops-pipeline and llm-landing-lab were each recreated on GitHub under the same name from history that carries only the owner's personal email, and the earlier copies were deleted. No pull request ref on GitHub points at a pre-rewrite commit any more. llm-landing-lab's commit authors were rewritten with git filter-repo first, which changed its SHAs; its own plane maps old to new. ctf-writeups needed no change.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "Repos recreated on GitHub so no PR ref keeps a pre-rewrite commit; corrects D-013",
+    "updated_at": "2026-12-14T22:14:13Z"
   }
 ]
