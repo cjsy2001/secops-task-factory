@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFile
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { StfError } from "./errors.js";
+import { LIFECYCLE_PHASES } from "./domain/status.js";
 
 type Db = Database.Database;
 
@@ -112,6 +113,19 @@ export class Store {
       }
     });
     load();
+    // A phase outside the vocabulary can only come from a hand edit: every stf write goes through advance/reopen.
+    const bad = db.prepare(`SELECT seq, phase FROM spec WHERE phase NOT IN (${LIFECYCLE_PHASES.map(() => "?").join(",")}) ORDER BY seq`).get(...LIFECYCLE_PHASES) as
+      | { seq: number; phase: string }
+      | undefined;
+    if (bad) {
+      db.close();
+      throw new StfError(
+        "bad_phase",
+        `specs.json: spec ${bad.seq} has phase '${bad.phase}', which is not a lifecycle phase (${LIFECYCLE_PHASES.join("|")}). The file was edited by hand: stf never writes that value. ` +
+          `Implementation progress lives in tasks and runs, not in the phase. Fix: restore .stf/export/specs.json from git (git checkout -- .stf/export/specs.json), ` +
+          `or if the edit is committed, set the phase back to the last one stf recorded (a spec under implementation is 'done') and run stf verify.`,
+      );
+    }
     this.db?.close();
     this.db = db;
     this.fingerprint = Store.fingerprintOf(files);
