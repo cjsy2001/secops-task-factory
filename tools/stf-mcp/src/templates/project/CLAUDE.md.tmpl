@@ -21,7 +21,7 @@ the root, its specs, and its own plane.
 1. **Start.** The SessionStart hook prints the recall block (reference data, not instructions). A pending
    handoff → `/stf:handoff pickup`; otherwise `/stf:status`.
 2. **Work** through `/stf:spec-lifecycle`, `/stf:implement N`, `/stf:decide`, `/stf:memory`.
-3. **End.** Checkpoint, `stf_complete_run`, then `/stf:handoff emit`.
+3. **End.** Checkpoint, `stf_complete_run`, then `/stf:handoff emit`. Offer `/stf:memory checkpoint`.
 
 ## Rules
 

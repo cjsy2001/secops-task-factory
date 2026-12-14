@@ -127,7 +127,7 @@ tools. When the build finishes, the tools appear by themselves. Check with `/stf
 
 ### Session start and end
 
-- **Start.** The recall block lists open questions, phases, pending handoffs and memories. If a handoff is
+- **Start.** The recall block lists open questions, phases, pending handoffs, memories and the decisions in force. If a handoff is
   pending, run `/stf:handoff pickup`. Otherwise run `/stf:status`.
 - **End.** The skills end with `/stf:handoff emit`, which seals the next session's prompt (sha256) in the plane.
   Commit `.stf/export/` with the work.
