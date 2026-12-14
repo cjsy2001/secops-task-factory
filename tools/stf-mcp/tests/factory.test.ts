@@ -185,6 +185,28 @@ describe("handoff", () => {
     expect(code(() => b.handoffPickup({ seq: 1 }))).toBe("tampered");
   });
 
+  it("refuses a plane whose phase was edited by hand, naming the cause and the remedy", () => {
+    const root = tempRepo();
+    factory(root).charterSpec({ slug: "demo", title: "Demo", summary: "demo summary" });
+    const file = join(root, ".stf/export/specs.json");
+    const before = readFileSync(file, "utf8");
+    writeFileSync(file, before.replace(/"phase": "[a-z]+"/, '"phase": "implement"'));
+    let err: unknown;
+    try {
+      factory(root).status();
+    } catch (e) {
+      err = e;
+    }
+    expect((err as { code?: string }).code).toBe("bad_phase");
+    const message = (err as Error).message;
+    expect(message).toContain("spec 1 has phase 'implement'");
+    expect(message).toContain("specify|clarify|plan|tasks|analyze|done");
+    expect(message).toContain("edited by hand");
+    expect(message).toContain("git checkout -- .stf/export/specs.json");
+    writeFileSync(file, before);
+    expect(factory(root).status().specs[0].phase).toBe(JSON.parse(before)[0].phase);
+  });
+
   it("fresh-session handoffs cannot be picked up by their emitter", () => {
     const root = tempRepo();
     const a = factory(root, "s-a");

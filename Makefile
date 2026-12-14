@@ -29,7 +29,7 @@ roundtrip: build ## rebuild the plane from the export and prove it re-renders by
 	git diff --exit-code -- .stf/export
 
 gitleaks:
-	docker run --rm -v "$(CURDIR):/repo" -w /repo zricethezav/gitleaks:latest git --redact --no-banner --config .gitleaks.toml
+	docker run --rm -v "$(CURDIR):/repo" -w /repo zricethezav/gitleaks:v8.30.1 git --redact --no-banner --config .gitleaks.toml
 
 dev: build ## run Claude Code on the working-tree plugin (replaces the installed stf for this session)
 	claude --plugin-dir tools/stf-mcp

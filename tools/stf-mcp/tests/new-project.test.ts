@@ -1,7 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { StfError } from "../src/errors.js";
 import { Factory } from "../src/factory.js";
@@ -78,6 +79,15 @@ describe("stf new-project", () => {
     const s = JSON.parse(readFileSync(join(r.root, ".claude", "settings.json"), "utf8"));
     expect(s.enabledPlugins).toEqual({ "stf@secops-task-factory": true });
     expect(s.extraKnownMarketplaces["secops-task-factory"].source).toEqual({ source: "github", repo: "cjsy2001/secops-task-factory" });
+  });
+
+  it("the factory repo runs the same pinned gitleaks as the projects it scaffolds", () => {
+    const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+    for (const rel of [".github/workflows/factory-ci.yml", ".githooks/pre-commit", "Makefile"]) {
+      const text = readFileSync(join(repo, rel), "utf8");
+      expect(text, rel).toContain(`zricethezav/gitleaks:${GITLEAKS_VERSION}`);
+      expect(text, rel).not.toContain("gitleaks:latest");
+    }
   });
 
   it("pins gitleaks to one version everywhere it runs, never :latest", () => {
