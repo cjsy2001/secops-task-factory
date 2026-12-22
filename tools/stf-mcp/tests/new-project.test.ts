@@ -100,6 +100,25 @@ describe("stf new-project", () => {
     }
   });
 
+  it("exempts the plane's artefact hashes from the secret scan, and nothing wider", () => {
+    const r = newProject(base());
+    const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+    const hash = "ab12".repeat(16);
+    for (const file of [join(r.root, ".gitleaks.toml"), join(repo, ".gitleaks.toml")]) {
+      const toml = readFileSync(file, "utf8");
+      const regexes = [...toml.matchAll(/'''(.+?)'''/g)].map((m) => new RegExp(m[1]!));
+      const exempt = (line: string) => regexes.some((re) => re.test(line));
+      // specs.json records each lifecycle artefact as "path": "sha256"; a path holding "api" or "key" trips generic-api-key
+      expect(exempt(`        "specs/001-x/contracts/openapi.yaml": "${hash}",`), file).toBe(true);
+      expect(exempt(`        "specs/001-x/api-keys.md": "${hash}"`), file).toBe(true);
+      expect(exempt(`"api_key": "${hash}"`), file).toBe(false);
+      expect(exempt(`"src/api/client.py": "${hash}"`), file).toBe(false);
+      expect(exempt(`"specs/001-x/api.md": "not-a-sha256-value-but-a-long-token-0123456789"`), file).toBe(false);
+      expect(exempt(`"specs/001-x/api.md": "${hash}", "api_key": "${hash}x"`), file).toBe(false);
+      expect(exempt(`"api_key": "${hash}x", "specs/001-x/api.md": "${hash}"`), file).toBe(false);
+    }
+  });
+
   it("leaves out the Azure rules and the license when asked, and words the rules for a private repo", () => {
     const r = newProject(base({ azure: false, license: "none", visibility: "private" }));
     expect(r.files).not.toContain(".claude/rules/azure.md");
