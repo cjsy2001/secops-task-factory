@@ -271,5 +271,24 @@
     "supersedes": [],
     "title": "Repos recreated on GitHub so no PR ref keeps a pre-rewrite commit; corrects D-013",
     "updated_at": "2026-12-14T22:14:13Z"
+  },
+  {
+    "consequences": "Registering a project is a change in the factory repo, so it goes through a branch and a PR like any other. The totals on a project card come from the local checkout next to the factory repo; a project that isn't checked out there shows its links only. The links to project hubs are private artifact links, so they work for the owner only. Backfilled on 2026-12-23: devsecops-pipeline, ctf-writeups, llm-landing-lab, ai-engineer-path, hardened-iac, malware-sandbox and zero-trust-audit.",
+    "corrects": [],
+    "created_at": "2026-12-23T16:28:38Z",
+    "local_id": "D-016",
+    "rationale": "Owner (2026-12-23) wants the factory hub to be the one place to find and review every project created from the factory. Nothing recorded a new project in the factory before, so the hub knew only its own specs. A committed file keeps the hub build local and reproducible, which D-006 already requires of cross-repo views, and it needs no plane schema change.",
+    "rejects": [
+      "ALT-026",
+      "ALT-027",
+      "ALT-028"
+    ],
+    "resolves": [],
+    "seq": null,
+    "statement": "The factory repo keeps .stf/projects.json, a committed list of the project repos made with stf new-project (name, GitHub repo, description, date added, and optionally the project's hub URL). `stf register-project` writes it, and the stf:new-project skill runs that as its last step, after the GitHub publish. `stf hub` adds a Projects section with one card per entry: a link to the repo, a link to the project's own status hub, and its spec phases, task count and open questions, read from the project's .stf/pages.json and .stf/export/ in a sibling checkout when there is one. Each project keeps its own hub, dashboard and spec pages; the factory hub only links to them. A repo without .stf/projects.json gets no Projects section.",
+    "status": "accepted",
+    "supersedes": [],
+    "title": "The factory hub lists every project from a committed registry, .stf/projects.json",
+    "updated_at": "2026-12-23T16:28:38Z"
   }
 ]

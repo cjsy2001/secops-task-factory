@@ -49,17 +49,37 @@ with the session's attribution line. The pre-commit hook runs gitleaks: report i
    ```
    Read it back and report what the API returned. From then on, every change goes through a branch and a PR.
 
-## 5. Hand over
+## 5. Register it in the factory (D-016)
+
+The factory repo (`secops-task-factory`) lists every project in `.stf/projects.json`, and its hub shows a card for
+each one. After step 4.1 has made the GitHub repo:
+
+- If this session runs in the factory repo, or a checkout of it sits next to the new repo, run there:
+  ```
+  stf register-project <owner>/<name> --description "<text>"
+  ```
+  It refuses a repo that isn't `owner/name`, a thin description and anything that looks like a secret. Asking twice
+  writes the same file. Add `--hub <url>` later, once the project has a hub page (the link without its `?sk=` key).
+- The factory's `main` is protected, so the change to `.stf/projects.json` goes on a branch
+  (`chore/register-<name>`) and a PR. Ask before committing, pushing or opening it.
+- Then `stf pages` in the factory repo rebuilds its hub with the new card; `/stf:pages` republishes it.
+- No factory checkout on this machine: skip the step and tell the user the command to run there later.
+
+A project kept local (no GitHub repo) isn't registered: the registry links to repos.
+
+## 6. Hand over
 
 - In the new repo: `claude plugin install stf@secops-task-factory --scope project` (once per machine).
 - This session's stf server belongs to the repo it started in, so it can't drive the new repo's lifecycle. Tell the
   user to open a new session there (`cd <dir> && claude`) and start with `/stf:spec-lifecycle specify 1`. Spec 001 is
   already chartered, so its phase is `specify`.
 - Status pages are optional: `/stf:pages` in the new repo sets them up.
-- Optional, in the factory repo: add the project to the "Specs" list in its CLAUDE.md.
+- Once the project has status pages, its hub link reaches the factory hub on the next `stf pages` there, read from
+  the project's `.stf/pages.json` in the checkout next to the factory repo.
 
 ## Never
 
-- Create or push the GitHub repo, or change its settings, without the user's yes for that step.
+- Create or push the GitHub repo, or change its settings, without the user's yes for that step. The same goes for
+  the factory repo's registry commit and PR.
 - Commit on main after the first commit, or bypass the gitleaks hook.
 - Put a credential in the description, the title or any scaffold file.

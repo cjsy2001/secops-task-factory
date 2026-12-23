@@ -273,5 +273,38 @@
     "tradeoffs": "Pro: none of GitHub's old PR refs (which still carry the pre-rewrite author email) come along. Con: the PRs and their review history are lost, and the marketplace name and links move.",
     "updated_at": "2026-10-27T22:22:04Z",
     "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-23T16:28:25Z",
+    "local_id": "ALT-026",
+    "option": "Discover projects by a GitHub topic instead of a registry",
+    "rationale": null,
+    "seq": null,
+    "summary": "stf new-project's GitHub step sets a topic such as stf-project on the repo, and the hub build lists the owner's repos with that topic through gh.",
+    "tradeoffs": "Pro: no change in the factory repo per project. Con: the hub build needs network access and gh, its result can't be reproduced from a checkout, and a project that was never published never shows up.",
+    "updated_at": "2026-12-23T16:28:38Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-23T16:28:27Z",
+    "local_id": "ALT-027",
+    "option": "Keep the project list as plane records behind a new MCP tool",
+    "rationale": null,
+    "seq": null,
+    "summary": "Add a projects table to the plane with stf_register_project, exported as .stf/export/projects.json.",
+    "tradeoffs": "Pro: the same guards and event trail as other plane records. Con: a schema change that every repo's plugin must have before it can load the plane (as with the moved column, D-010), for a list that only the factory repo uses and that a committed file like .stf/pages.json already handles.",
+    "updated_at": "2026-12-23T16:28:38Z",
+    "verdict": "rejected"
+  },
+  {
+    "created_at": "2026-12-23T16:28:29Z",
+    "local_id": "ALT-028",
+    "option": "Show every project's specs and tasks on the factory hub itself",
+    "rationale": null,
+    "seq": null,
+    "summary": "Fold the projects' spec cards, decisions and events into the factory's hub, so there is one page for everything and no per-project hub.",
+    "tradeoffs": "Pro: one page. Con: it duplicates what each project's own pages already show, grows with every project, and the factory would have to read and render other repos' planes in full.",
+    "updated_at": "2026-12-23T16:28:38Z",
+    "verdict": "rejected"
   }
 ]

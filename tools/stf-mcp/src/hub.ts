@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { dashboardData, type DashboardData } from "./dashboard.js";
 import type { Factory } from "./factory.js";
 import { readPages, type Pages } from "./pages.js";
+import { PROJECTS_FILE, projectState, readProjects, type Project } from "./projects.js";
 import { esc, pad3, PHASES } from "./spec-page.js";
 
 const TEMPLATE_PATH = join(dirname(fileURLToPath(import.meta.url)), "hub.html");
@@ -70,8 +71,47 @@ function factoryDecisions(data: DashboardData): string {
     .join("");
 }
 
-/** The hub: plane totals, a card per spec, and a link to every status page recorded in .stf/pages.json. Reads only. */
-export function renderHub(f: Factory, pages: Pages = readPages(f.root), data: DashboardData = dashboardData(f), built = new Date()): string {
+/**
+ * One card per registered project (D-016): its repo, its own hub, and what its plane says when a checkout sits next
+ * to this repo. Empty when nothing is registered, so a repo without .stf/projects.json shows no Projects section.
+ */
+function projectsSection(root: string, projects: Project[]): string {
+  if (!projects.length) return "";
+  const cards = projects.map((p) => {
+    const st = projectState(root, p);
+    const hub = st?.hub ?? p.hub;
+    const facts = st
+      ? `<dl><dt>specs</dt><dd>${st.specs.map((s) => `${pad3(s.seq)} ${esc(s.slug)} · <b>${esc(s.phase)}</b>`).join("<br>") || "none yet"}</dd>` +
+        `<dt>tasks</dt><dd>${st.tasksTotal ? `${st.tasksDone} / ${st.tasksTotal} done` : "none yet"}</dd>` +
+        `<dt>open questions</dt><dd>${st.openQuestions}</dd></dl>`
+      : `<p class="note">No checkout at <code>../${esc(p.name)}</code>, so its plane isn't summarised here.</p>`;
+    return (
+      `<article class="spec project"><div class="spec-id"><span class="slug">${esc(p.repo)}</span>` +
+      `<span class="seq">added ${esc(p.added)}</span></div>` +
+      `<h3>${esc(p.name)}</h3><p class="note">${esc(p.description)}</p>` +
+      facts +
+      `<p class="links">${link(hub, "Project hub")}` +
+      `<a class="open" href="https://github.com/${esc(p.repo)}" target="_blank" rel="noopener">Repo <span aria-hidden="true">↗</span></a></p></article>`
+    );
+  });
+  return (
+    '<section aria-label="Projects"><h2>Projects</h2>' +
+    `<p class="intro">Repos made with <code>stf new-project</code>, listed in <code>${esc(PROJECTS_FILE)}</code>. Each has its own plane and status pages; this hub only links to them.</p>` +
+    `<div class="projects">${cards.join("")}</div></section>`
+  );
+}
+
+/**
+ * The hub: plane totals, a card per spec, a link to every status page recorded in .stf/pages.json, and a card per
+ * project in .stf/projects.json. Reads only.
+ */
+export function renderHub(
+  f: Factory,
+  pages: Pages = readPages(f.root),
+  data: DashboardData = dashboardData(f),
+  built = new Date(),
+  projects: Project[] = readProjects(f.root),
+): string {
   const specs = [...(data.specs as Row[])].sort((a, b) => a.seq - b.seq);
   const tasks = data.tasks as Row[];
   // a moved spec's questions belong to the repo it moved to; its card links there instead
@@ -84,6 +124,7 @@ export function renderHub(f: Factory, pages: Pages = readPages(f.root), data: Da
   const pending = (data.handoffs as Row[]).filter((h) => h.status === "sent");
 
   const stats: [unknown, string, string][] = [
+    ...(projects.length ? ([[projects.length, "projects", ""]] as [unknown, string, string][]) : []),
     [specs.length, "specs", ""],
     [`${done} / ${tasks.length}`, "tasks done", ""],
     [blocked, "tasks blocked", blocked ? "bad" : ""],
@@ -132,21 +173,20 @@ export function renderHub(f: Factory, pages: Pages = readPages(f.root), data: Da
     )
     .join("");
 
-  const fill = (page: string, key: string, val: string) => page.replaceAll(key, () => val);
-  let page = readFileSync(TEMPLATE_PATH, "utf8");
-  for (const [k, v] of [
-    ["{{REPO}}", esc(data.repo)],
-    ["{{BRANCH}}", esc(data.branch || "unknown")],
-    ["{{COMMIT}}", esc(data.commit || "unknown")],
-    ["{{BUILT}}", built.toISOString().replace("T", " ").slice(0, 16) + " UTC"],
-    ["{{DASHBOARD}}", link(pages.dashboard, "Open dashboard")],
-    ["{{STATS}}", statsHtml],
-    // plane-derived content last, so its text is never treated as a placeholder
-    ["{{EVENTS}}", recent || '<li class="empty">No events yet.</li>'],
-    ["{{SPECS}}", rows.join("") || '<p class="empty">No specs chartered yet.</p>'],
-    ["{{DECISIONS}}", factoryDecisions(data) || '<p class="empty">No factory decisions yet. <code>/stf:decide</code> records one.</p>'],
-  ] as const)
-    page = fill(page, k, v);
+  const values: Record<string, string> = {
+    REPO: esc(data.repo),
+    BRANCH: esc(data.branch || "unknown"),
+    COMMIT: esc(data.commit || "unknown"),
+    BUILT: built.toISOString().replace("T", " ").slice(0, 16) + " UTC",
+    DASHBOARD: link(pages.dashboard, "Open dashboard"),
+    STATS: statsHtml,
+    EVENTS: recent || '<li class="empty">No events yet.</li>',
+    SPECS: rows.join("") || '<p class="empty">No specs chartered yet.</p>',
+    PROJECTS: projectsSection(f.root, projects),
+    DECISIONS: factoryDecisions(data) || '<p class="empty">No factory decisions yet. <code>/stf:decide</code> records one.</p>',
+  };
+  // one pass over the template, so placeholder-looking text in plane or registry content is never expanded
+  const page = readFileSync(TEMPLATE_PATH, "utf8").replace(/\{\{([A-Z]+)\}\}/g, (m, k: string) => values[k] ?? m);
   return page;
 }
 

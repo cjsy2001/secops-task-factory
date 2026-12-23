@@ -63,7 +63,10 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
 dt { color: var(--muted); } dd { margin: 0; font-variant-numeric: tabular-nums; }
 .note { margin: 0; font-size: 13.5px; color: var(--muted); }
 .spec.moved { background: var(--bg); }
-.links { margin: 2px 0 0; }
+.links { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.projects { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.project .seq { margin-left: auto; }
+.project dd b { font-weight: 600; }
 a.open { display: inline-flex; gap: 6px; align-items: center; font: 600 14px/1 var(--cond); letter-spacing: .02em; color: var(--accent); text-decoration: none; border: 1px solid var(--accent); border-radius: 6px; padding: 8px 12px; }
 a.open:hover { background: var(--accent-soft); }
 a.open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -124,6 +127,8 @@ a.open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       <div class="specs">{{SPECS}}</div>
     </div>
   </section>
+
+  {{PROJECTS}}
 
   <section aria-label="Factory decisions">
     <h2>Factory decisions</h2>

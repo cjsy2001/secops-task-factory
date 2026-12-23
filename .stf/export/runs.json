@@ -58,5 +58,15 @@
     "started_at": "2026-09-25T16:58:26Z",
     "status": "failed",
     "summary": "Stopped before clarify: per D-004 spec 001 moves to its own public repo first; nothing written."
+  },
+  {
+    "completed_at": "2026-12-23T16:33:00Z",
+    "kind": "other",
+    "run_key": "other-x-20261223-1",
+    "seq": null,
+    "session_id": "5ca5ecdb-9e8b-4c86-a375-ecaf6aaf2efe",
+    "started_at": "2026-12-23T16:28:23Z",
+    "status": "completed",
+    "summary": "Specs 002-004 marked moved to cjsy2001/hardened-iac, malware-sandbox and zero-trust-audit (D-014); recorded D-016 with ALT-026 to ALT-028 rejected."
   }
 ]

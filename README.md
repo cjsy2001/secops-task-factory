@@ -4,8 +4,8 @@
 "done" must carry verifiable evidence. It ships as a Claude Code plugin that works in any git repo. To use it in
 yours, see [docs/using-stf.md](docs/using-stf.md).
 
-This repo holds the plugin (`tools/stf-mcp/`), the factory's own plane, and the specs of a security portfolio
-built with it.
+This repo holds the plugin (`tools/stf-mcp/`), the factory's own plane, and the list of projects built with it
+(`.stf/projects.json`). Each project lives in its own repo.
 
 ## Projects built with stf
 

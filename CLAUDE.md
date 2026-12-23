@@ -1,6 +1,6 @@
 # secops-task-factory
 
-A personal security portfolio: four projects built through a spec-driven **task factory**. The factory's job
+A spec-driven **task factory** and the hub for the projects built with it; each project lives in its own repo. The factory's job
 is to keep AI-assisted development honest and resumable. It does that with:
 - a spec lifecycle whose order is enforced by a server;
 - tasks that can only be closed with hashed evidence;
@@ -68,6 +68,7 @@ make verify     # evidence re-check across all specs
 make dashboard  # read-only HTML view of the plane → .stf/dashboard.html (any repo: `stf dashboard`)
 stf pages       # any repo: rebuild the status pages (hub, dashboard, spec pages); /stf:pages republishes them
 stf new-project <dir> --name <kebab> --description "…"   # scaffold a project repo; /stf:new-project also publishes it
+stf register-project <owner/repo> --description "…"      # list a project in .stf/projects.json, so the hub links to it
 make roundtrip  # export re-renders byte-identically
 node tools/stf-mcp/dist/cli.js plane-diff origin/main   # a branch's plane changes as Markdown (CI posts it on each PR)
 make gitleaks   # full-history secret scan (docker)
@@ -86,17 +87,23 @@ make plugin-validate  # claude plugin validate on the plugin and the marketplace
 
 - Never commit to `main` after the initial commit. Use `feat/<NNN>-<slug>` or `fix/<slug>`, conventional commits, and PRs into `main`.
 - Commit or PR only when the user asks. Review `git diff` before staging.
-- Scope: the 4 specs below. New scope becomes a new chartered spec, not a silent addition.
+- Scope: the factory itself (the plugin, its plane and pages). Project work happens in the project repos. New scope becomes a new chartered spec, not a silent addition.
 
 ## Specs
 
-- 001 `devsecops-pipeline`: CI/CD with secret, SAST and dependency gates → Azure. **Moved** to `cjsy2001/devsecops-pipeline` (D-004); the records here are history.
-- 002 `hardened-iac`: Terraform + Ansible hardened, self-healing Minecraft/web server with a honeypot.
-- 003 `malware-sandbox`: an isolated behavioural-analysis sandbox with JSON verdicts. **Benign samples only.**
-- 004 `zero-trust-audit`: an Azure misconfiguration and identity auditor with webhook alerts.
+All four specs have **moved** to their own repos (D-014); the records here are history, and new writes on them are refused.
 
-Projects scaffolded with `stf new-project`. Each one has its own repo and plane, and no spec here:
+- 001 `devsecops-pipeline`: CI/CD with secret, SAST and dependency gates → Azure. Now `cjsy2001/devsecops-pipeline`.
+- 002 `hardened-iac`: Terraform + Ansible hardened, self-healing Minecraft/web server with a honeypot. Now `cjsy2001/hardened-iac`.
+- 003 `malware-sandbox`: an isolated behavioural-analysis sandbox with JSON verdicts. **Benign samples only.** Now `cjsy2001/malware-sandbox`.
+- 004 `zero-trust-audit`: an Azure misconfiguration and identity auditor with webhook alerts. Now `cjsy2001/zero-trust-audit`.
+
+## Projects
+
+Every project is scaffolded with `stf new-project`, has its own repo and plane, and is listed in `.stf/projects.json`
+(D-016). The hub shows a card per entry; `stf register-project <owner/repo> --description "…"` adds one. Besides the four above:
 - `ctf-writeups` (`cjsy2001/ctf-writeups`): a CTF learning path from picoCTF to HTB Starting Point to TryHackMe, with a writeup per challenge. **Flags redacted.**
 - `llm-landing-lab` (`cjsy2001/llm-landing-lab`): a demo-to-production LLM app, an HR assistant built on the perceive-reason-remember-act architecture that grows from basic RAG to Agentic RAG, on Azure.
+- `ai-engineer-path` (`cjsy2001/ai-engineer-path`): a learning path to AI engineering, from model foundations and a hand-written agent loop to RAG, agent systems, evals and LLM security.
 
 Rules per concern live in `.claude/rules/` (factory, security, azure).
