@@ -31,13 +31,19 @@
     "created_at": "2026-09-23T17:59:57Z",
     "gate": null,
     "health": null,
-    "moved": null,
+    "moved": {
+      "at": "2026-12-23T16:28:45Z",
+      "decision": "D-014",
+      "reason": "Spec 002 now lives in its own public repo cjsy2001/hardened-iac with its own plane (chartered there as spec 001 on 2026-12-23); these records stay as history.",
+      "repo": "cjsy2001/hardened-iac",
+      "seq": 1
+    },
     "phase": "clarify",
     "seq": 2,
     "slug": "hardened-iac",
     "summary": "Terraform + Ansible provision and harden a multi-node Minecraft/web server on Azure with key-only SSH, Fail2ban, firewalling, non-root containers, a Cowrie honeypot and automatic instance repair.",
     "title": "Self-healing hardened server infrastructure as code",
-    "updated_at": "2026-09-23T18:01:42Z"
+    "updated_at": "2026-12-23T16:28:45Z"
   },
   {
     "artefacts": {
@@ -48,13 +54,19 @@
     "created_at": "2026-09-23T17:59:57Z",
     "gate": null,
     "health": null,
-    "moved": null,
+    "moved": {
+      "at": "2026-12-23T16:28:46Z",
+      "decision": "D-014",
+      "reason": "Spec 003 now lives in its own public repo cjsy2001/malware-sandbox with its own plane (chartered there as spec 001 on 2026-12-23); these records stay as history.",
+      "repo": "cjsy2001/malware-sandbox",
+      "seq": 1
+    },
     "phase": "clarify",
     "seq": 3,
     "slug": "malware-sandbox",
     "summary": "An isolated container sandbox that executes a submitted file, captures process, file and network behaviour with auditd, and emits a JSON threat verdict — exercised only with benign samples and simulators.",
     "title": "Automated malware analysis sandbox",
-    "updated_at": "2026-09-23T18:01:42Z"
+    "updated_at": "2026-12-23T16:28:46Z"
   },
   {
     "artefacts": {
@@ -65,12 +77,18 @@
     "created_at": "2026-09-23T17:59:57Z",
     "gate": null,
     "health": null,
-    "moved": null,
+    "moved": {
+      "at": "2026-12-23T16:28:48Z",
+      "decision": "D-014",
+      "reason": "Spec 004 now lives in its own public repo cjsy2001/zero-trust-audit with its own plane (chartered there as spec 001 on 2026-12-23); these records stay as history.",
+      "repo": "cjsy2001/zero-trust-audit",
+      "seq": 1
+    },
     "phase": "clarify",
     "seq": 4,
     "slug": "zero-trust-audit",
     "summary": "A Python tool using the Azure SDK and Microsoft Graph that audits storage exposure, open management ports, MFA coverage and over-privileged identities, and alerts via Discord/Slack webhooks when a non-compliant resource appears.",
     "title": "Cloud zero-trust secrets and network audit tool",
-    "updated_at": "2026-09-23T18:01:42Z"
+    "updated_at": "2026-12-23T16:28:48Z"
   }
 ]

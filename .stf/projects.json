@@ -1,0 +1,46 @@
+{
+  "projects": [
+    {
+      "name": "ai-engineer-path",
+      "repo": "cjsy2001/ai-engineer-path",
+      "description": "A learning path to AI engineering: model foundations, a hand-written agent loop, RAG, agent systems with memory, MCP and skills, evals and delivery, and LLM security.",
+      "added": "2026-12-23"
+    },
+    {
+      "name": "ctf-writeups",
+      "repo": "cjsy2001/ctf-writeups",
+      "description": "A CTF learning path from picoCTF to HTB Starting Point to TryHackMe, with a methodology writeup per challenge. Flags redacted.",
+      "added": "2026-12-23"
+    },
+    {
+      "name": "devsecops-pipeline",
+      "repo": "cjsy2001/devsecops-pipeline",
+      "description": "CI/CD pipeline with fail-closed secret, SAST, dependency, image and IaC gates, deploying to Azure via OIDC.",
+      "added": "2026-12-23"
+    },
+    {
+      "name": "hardened-iac",
+      "repo": "cjsy2001/hardened-iac",
+      "description": "Terraform + Ansible: a hardened, self-healing Minecraft/web server on Azure with a Cowrie honeypot.",
+      "added": "2026-12-23"
+    },
+    {
+      "name": "llm-landing-lab",
+      "repo": "cjsy2001/llm-landing-lab",
+      "description": "A demo-to-production LLM app: an HR assistant built on the perceive-reason-remember-act architecture, growing from basic RAG to Agentic RAG, on Azure.",
+      "added": "2026-12-23"
+    },
+    {
+      "name": "malware-sandbox",
+      "repo": "cjsy2001/malware-sandbox",
+      "description": "An isolated behavioural-analysis sandbox that emits JSON threat verdicts. Benign samples and simulators only.",
+      "added": "2026-12-23"
+    },
+    {
+      "name": "zero-trust-audit",
+      "repo": "cjsy2001/zero-trust-audit",
+      "description": "An Azure misconfiguration and identity auditor (Azure SDK + Microsoft Graph) with Discord/Slack webhook alerts.",
+      "added": "2026-12-23"
+    }
+  ]
+}
