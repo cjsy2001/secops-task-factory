@@ -85,9 +85,9 @@ Two kinds of truth are kept apart on purpose:
 | Store | `tools/stf-mcp/src/store.ts`, `src/db/schema.sql` | SQLite in memory, loaded from and exported to JSON |
 | The plane | `.stf/export/*.json` | The durable record: specs, tasks, runs, decisions, memories, handoffs, hashes |
 | Hooks | `tools/stf-mcp/hooks/hooks.json`, `scripts/` | Commands the harness runs on events, whether or not the model remembers |
-| CLI | `tools/stf-mcp/src/cli.ts` | The same rules engine for humans and CI: `verify`, `plane-diff`, `pages`, `new-project` |
+| CLI | `tools/stf-mcp/src/cli.ts` | The same rules engine for humans and CI: `verify`, `plane-diff`, `pages`, `new-project`, `register-project` |
 | Tests | `tools/stf-mcp/tests/` | Unit tests plus a contract test that pins the tool surface |
-| Status pages | `src/dashboard.ts`, `hub.ts`, `spec-page.ts` | Read-only HTML views of the plane |
+| Status pages | `src/dashboard.ts`, `hub.ts`, `spec-page.ts`, `projects.ts` | Read-only HTML views of the plane; the hub also lists the projects in `.stf/projects.json` |
 
 ### 3.1 Standing instructions
 

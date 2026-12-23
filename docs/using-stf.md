@@ -278,7 +278,13 @@ stf status [seq]        stf verify [seq] [--dry-run]     stf dashboard     stf p
 stf init [dir]          stf import-tasks <seq>           stf export        stf charter <slug> <title> <summary>
 stf plane-diff <base> [head]   what a change does to the plane, as Markdown (for a PR comment)
 stf new-project <dir> --name <kebab> --description <text> [--title …] [--private] [--no-azure] [--license mit|none]
+stf register-project <owner/repo> --description <text> [--hub <artifact url>]
 ```
+
+`stf register-project` is for the repo you create projects from. It lists a project in that repo's
+`.stf/projects.json` (committed), and `stf hub` then shows a card per project: a link to the repo, a link to the
+project's own hub, and its spec phases, tasks and open questions when a checkout sits next to the repo.
+`/stf:new-project` runs it after the GitHub step. A repo without `.stf/projects.json` shows no Projects section.
 
 ---
 

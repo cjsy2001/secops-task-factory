@@ -6,6 +6,7 @@ import { writeHub } from "./hub.js";
 import { pagesHook, refreshPages } from "./pages.js";
 import { diffPlane, readExportAt, renderPlaneDiff } from "./plane-diff.js";
 import { newProject } from "./new-project.js";
+import { registerProject } from "./projects.js";
 import { initPlane, resolveRoot } from "./root.js";
 import { writeSpecPage } from "./spec-page.js";
 
@@ -15,7 +16,8 @@ const USAGE = `stf <command>
   status [seq]            dashboard JSON
   dashboard [out]         read-only HTML view of the plane (default .stf/dashboard.html, gitignored)
   spec-page <seq> [out]   one spec's artefacts and decisions as a page (default .stf/spec-page-NNN.html)
-  hub [out]               hub page linking every status page in .stf/pages.json (default .stf/hub.html)
+  hub [out]               hub page linking every status page in .stf/pages.json and every project in .stf/projects.json
+                          (default .stf/hub.html)
   pages                   rebuild the dashboard, every spec page and the hub; print what to republish
   verify [seq] [--dry-run]
   import-tasks <seq>
@@ -25,7 +27,9 @@ const USAGE = `stf <command>
   move <seq> <owner/repo> <targetSeq> <D-NNN> <reason>   mark a spec as moved to another repo's plane
   new-project <dir> --name <kebab> --description <text> [--title <spec title>] [--private] [--no-azure]
               [--license mit|none] [--author <name>]
-                          scaffold a project repo (git, gitleaks hook + CI, stf config, rules, plane, spec 001); no commit, no network`;
+                          scaffold a project repo (git, gitleaks hook + CI, stf config, rules, plane, spec 001); no commit, no network
+  register-project <owner/repo> --description <text> [--hub <artifact url>]
+                          list a project in this repo's .stf/projects.json, so its hub links to it (run in the factory repo)`;
 
 async function main(argv: string[]): Promise<number> {
   const [cmd, ...rest] = argv;
@@ -75,6 +79,20 @@ async function main(argv: string[]): Promise<number> {
       visibility: rest.includes("--private") ? "private" : "public",
     });
     process.stdout.write(JSON.stringify(r, null, 2) + "\n");
+    return 0;
+  }
+  if (cmd === "register-project") {
+    const flag = (name: string) => {
+      const i = rest.indexOf(`--${name}`);
+      return i >= 0 ? rest[i + 1] : undefined;
+    };
+    const repo = rest[0];
+    const description = flag("description");
+    if (!repo || repo.startsWith("--") || !description) {
+      process.stderr.write(USAGE + "\n");
+      return 2;
+    }
+    process.stdout.write(JSON.stringify(registerProject(resolveRoot(), { repo, description, hub: flag("hub") }), null, 2) + "\n");
     return 0;
   }
   if (cmd === "plane-diff") {
